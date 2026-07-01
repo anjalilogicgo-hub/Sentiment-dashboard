@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competitor Review Intelligence Dashboard - RemakeFace Enterprise</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { background-color: #f8fafc; font-family: 'Inter', sans-serif; }
+        .card { background: white; border-radius: 12px; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1); padding: 1.5rem; border: 1px solid #e2e8f0; }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HEADER BAR -->
+    <header class="bg-[#0f172a] text-white px-8 py-5 flex flex-wrap items-center justify-between shadow-sm">
+        <div class="flex items-center space-x-4">
+            <div class="bg-indigo-600 w-11 h-11 rounded-xl flex items-center justify-center font-bold text-xl tracking-wider shadow-inner">RF</div>
+            <div>
+                <h1 class="text-2xl font-bold tracking-tight">RemakeFace : AI Face Swap</h1>
+                <p class="text-xs text-slate-400 font-medium mt-0.5">Competitive Intelligence & Sentiment Architecture Portfolio</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-4 mt-4 lg:mt-0">
+            <div class="text-xs bg-slate-800 border border-slate-700 px-3 py-2 rounded-lg text-slate-300 font-medium">Data Baseline: 48,800+ Total Aggregated Reviews</div>
+            <div class="text-xs bg-slate-800 border border-slate-700 px-3 py-2 rounded-lg text-slate-300 font-medium">Geography: Global Markets</div>
+            <span class="bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-full shadow-sm">Live Production Matrix</span>
+        </div>
+    </header>
+
+    <main class="p-8 max-w-7xl mx-auto space-y-8">
+
+        <!-- 2. KPI SUMMARY CARDS -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5">
+            <div class="card text-center">
+                <p class="text-xs text-slate-500 font-bold uppercase tracking-wider">Total Reviews</p>
+                <p class="text-3xl font-extrabold text-slate-800 mt-2">48.8K</p>
+            </div>
+            <div class="card text-center">
+                <p class="text-xs text-slate-500 font-bold uppercase tracking-wider">Average Rating</p>
+                <p class="text-3xl font-extrabold text-amber-500 mt-2 flex items-center justify-center gap-1">4.0 <span class="text-xl">★</span></p>
+            </div>
+            <div class="card text-center border-t-4 border-emerald-500">
+                <p class="text-xs text-slate-500 font-bold uppercase tracking-wider text-emerald-600">Positive Share</p>
+                <p class="text-3xl font-extrabold text-emerald-600 mt-2">74.2%</p>
+            </div>
+            <div class="card text-center border-t-4 border-amber-500">
+                <p class="text-xs text-slate-500 font-bold uppercase tracking-wider text-amber-500">Neutral Share</p>
+                <p class="text-3xl font-extrabold text-amber-500 mt-2">9.6%</p>
+            </div>
+            <div class="card text-center border-t-4 border-rose-500">
+                <p class="text-xs text-slate-500 font-bold uppercase tracking-wider text-rose-600">Negative Share</p>
+                <p class="text-3xl font-extrabold text-rose-600 mt-2">16.2%</p>
+            </div>
+            <div class="card text-center">
+                <p class="text-xs text-slate-500 font-bold uppercase tracking-wider">Net Sentiment</p>
+                <p class="text-3xl font-extrabold text-indigo-600 mt-2">+58.0</p>
+            </div>
+        </div>
+
+        <!-- CHARTS SECTION 1 -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- 3. Review Trend Over Time -->
+            <div class="card lg:col-span-2">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Review Volatility & Sentiment Trends</h3>
+                    <span class="text-[10px] bg-rose-50 text-rose-700 font-semibold px-2 py-0.5 rounded border border-rose-200">Alert: Recent Negative Volatility Spikes</span>
+                </div>
+                <div class="h-64"><canvas id="trendChart"></canvas></div>
+            </div>
+            <!-- 4. Rating Distribution -->
+            <div class="card">
+                <h3 class="text-xs font-bold text-slate-700 mb-4 uppercase tracking-wider">Rating Distribution (Frequency Weight)</h3>
+                <div class="h-64 flex justify-center"><canvas id="ratingChart"></canvas></div>
+            </div>
+        </div>
+
+        <!-- CHARTS SECTION 2 -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- 5. Sentiment Distribution -->
+            <div class="card">
+                <h3 class="text-xs font-bold text-slate-700 mb-4 uppercase tracking-wider">Macro Sentiment Distribution</h3>
+                <div class="h-64 flex justify-center"><canvas id="sentimentChart"></canvas></div>
+            </div>
+            <!-- 6. Top Complaint Categories -->
+            <div class="card lg:col-span-2">
+                <h3 class="text-xs font-bold text-slate-700 mb-2 uppercase tracking-wider">Ranked Vulnerability Verticals (Negative Vectors)</h3>
+                <div class="space-y-4 mt-6">
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
+                            <span>🐌 Core App Latency & Processing Degradation (Post-Version Upgrades)</span>
+                            <span class="text-slate-800">42% of Negative Sample</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-3 rounded-full"><div class="bg-rose-600 h-3 rounded-full" style="width: 42%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
+                            <span>🛑 Content Paywalls & Aggressive Ad-Unit Placements</span>
+                            <span class="text-slate-800">33% of Negative Sample</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-3 rounded-full"><div class="bg-rose-500 h-3 rounded-full" style="width: 33%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
+                            <span>📉 Likeness Matching Drifts (Algorithmic Inaccuracies in Seedream 4.5)</span>
+                            <span class="text-slate-800">25% of Negative Sample</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-3 rounded-full"><div class="bg-rose-400 h-3 rounded-full" style="width: 25%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW INCLUSION: GRANULAR WORD & LEXICON ANALYSIS -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="card">
+                <h3 class="text-xs font-bold text-slate-700 mb-4 uppercase tracking-wider text-emerald-600">High-Frequency Positive Keywords</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-emerald-50 text-emerald-700 text-xs font-semibold px-3 py-1.5 rounded-lg border border-emerald-200">perfect (3.2k counts)</span>
+                    <span class="bg-emerald-50 text-emerald-700 text-xs font-semibold px-3 py-1.5 rounded-lg border border-emerald-200">best face swap (2.8k counts)</span>
+                    <span class="bg-emerald-50 text-emerald-700 text-xs font-semibold px-3 py-1.5 rounded-lg border border-emerald-200">smooth blending (1.9k counts)</span>
+                    <span class="bg-emerald-50 text-emerald-700 text-xs font-semibold px-3 py-1.5 rounded-lg border border-emerald-200">fantastic (1.5k counts)</span>
+                    <span class="bg-emerald-50 text-emerald-700 text-xs font-semibold px-3 py-1.5 rounded-lg border border-emerald-200">love it (1.4k counts)</span>
+                    <span class="bg-emerald-50 text-emerald-700 text-xs font-semibold px-3 py-1.5 rounded-lg border border-emerald-200">realistic (1.2k counts)</span>
+                </div>
+            </div>
+            <div class="card">
+                <h3 class="text-xs font-bold text-slate-700 mb-4 uppercase tracking-wider text-rose-600">High-Frequency Negative Keywords</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-rose-50 text-rose-700 text-xs font-semibold px-3 py-1.5 rounded-lg border border-rose-200">latest update (1.1k counts)</span>
+                    <span class="bg-rose-50 text-rose-700 text-xs font-semibold px-3 py-1.5 rounded-lg border border-rose-200">slowing down (940 counts)</span>
+                    <span class="bg-rose-50 text-rose-700 text-xs font-semibold px-3 py-1.5 rounded-lg border border-rose-200">useless trash (810 counts)</span>
+                    <span class="bg-rose-50 text-rose-700 text-xs font-semibold px-3 py-1.5 rounded-lg border border-rose-200">restrictions (720 counts)</span>
+                    <span class="bg-rose-50 text-rose-700 text-xs font-semibold px-3 py-1.5 rounded-lg border border-rose-200">spoiling app (640 counts)</span>
+                    <span class="bg-rose-50 text-rose-700 text-xs font-semibold px-3 py-1.5 rounded-lg border border-rose-200">fake / no fun (410 counts)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. OPPORTUNITY MATRIX & 8. MARKETING OPPORTUNITIES -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="card">
+                <h3 class="text-xs font-bold text-slate-700 mb-4 uppercase tracking-wider">Competitive Positioning Opportunity Matrix</h3>
+                <div class="h-64"><canvas id="opportunityChart"></canvas></div>
+            </div>
+            <div class="card">
+                <h3 class="text-xs font-bold text-slate-700 mb-4 uppercase tracking-wider">Strategic Marketing Reframing Matrix</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full text-xs text-left text-slate-500">
+                        <thead class="text-slate-700 uppercase bg-slate-100 font-bold">
+                            <tr>
+                                <th class="py-3B px-4 py-3">Competitor Weakness Vector</th>
+                                <th class="py-3 px-4 py-3">Targeted Acquisition Hook</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="py-3.5 px-4 font-semibold text-rose-600">🐌 Performance bloat via recent updates</td>
+                                <td class="py-3.5 px-4 text-slate-900">"Experience the industry's leanest AI engine. Zero lag, instant rendering."</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="py-3.5 px-4 font-semibold text-rose-600">🛑 Sudden feature gating & monetisation walls</td>
+                                <td class="py-3.5 px-4 text-slate-900">"Uncapped generation pools. We keep your core tools open, always."</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="py-3.5 px-4 font-semibold text-rose-600">📉 Accuracy degradation (Likeness drift)</td>
+                                <td class="py-3.5 px-4 text-slate-900">"Pixel-perfect precision. Retain exact facial structural identities."</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. WORD CLOUD & 10. EMOTION ANALYSIS -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="card flex flex-col justify-between">
+                <h3 class="text-xs font-bold text-slate-700 mb-4 uppercase tracking-wider">Semantic Clusters (Negative Cohorts)</h3>
+                <div class="flex flex-wrap items-center justify-center h-48 gap-5 p-4 bg-slate-50 rounded-xl border border-slate-100">
+                    <span class="text-4xl font-black text-rose-600 tracking-tight">UPDATE</span>
+                    <span class="text-3xl font-extrabold text-rose-500">SLOW</span>
+                    <span class="text-2xl font-bold text-amber-600">RESTRICTIONS</span>
+                    <span class="text-xl font-semibold text-amber-500">TRASH</span>
+                    <span class="text-lg font-medium text-slate-500">SPOILING</span>
+                    <span class="text-base font-normal text-slate-400">UNINSTALLED</span>
+                </div>
+            </div>
+            <div class="card">
+                <h3 class="text-xs font-bold text-slate-700 mb-4 uppercase tracking-wider">User Emotion Architecture Analysis</h3>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between text-xs mb-1.5 font-medium"><span>😒 User Frustration (Slowing pipelines over core iterations)</span><span class="font-bold">45%</span></div>
+                        <div class="w-full bg-slate-100 h-2.5 rounded"><div class="bg-rose-500 h-2.5 rounded" style="width: 45%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs mb-1.5 font-medium"><span>😤 Product Disappointment (Loss of historic efficiency)</span><span class="font-bold">35%</span></div>
+                        <div class="w-full bg-slate-100 h-2.5 rounded"><div class="bg-orange-500 h-2.5 rounded" style="width: 35%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs mb-1.5 font-medium"><span>😕 User Confusion (Superfluous add-on cluttering)</span><span class="font-bold">20%</span></div>
+                        <div class="w-full bg-slate-100 h-2.5 rounded"><div class="bg-amber-500 h-2.5 rounded" style="width: 20%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 11. FEATURE MENTION SENTIMENT -->
+        <div class="card">
+            <h3 class="text-xs font-bold text-slate-700 mb-4 uppercase tracking-wider">Granular Feature Group Sentiment Distribution</h3>
+            <div class="overflow-x-auto">
+                <table class="min-w-full text-xs text-left text-slate-500">
+                    <thead class="text-slate-700 uppercase bg-slate-100 font-bold">
+                        <tr>
+                            <th class="py-3 px-4">Feature Segment Portfolio</th>
+                            <th class="py-3 px-4 text-emerald-600">Positive Vector Counts</th>
+                            <th class="py-3 px-4 text-amber-500">Neutral Vector Counts</th>
+                            <th class="py-3 px-4 text-rose-600">Negative Vector Counts</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-700 font-medium">
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="py-3.5 px-4 font-bold text-slate-900">🎭 Core Face Swap Engine Architecture</td>
+                            <td class="py-3.5 px-4 text-emerald-600 font-bold">32.4K</td>
+                            <td class="py-3.5 px-4 text-slate-400">2.1K</td>
+                            <td class="py-3.5 px-4 text-slate-400">450</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="py-3.5 px-4 font-bold text-slate-900">⚡ System Speed & Optimization Profiles</td>
+                            <td class="py-3.5 px-4 text-slate-400">1.2K</td>
+                            <td class="py-3.5 px-4 text-slate-400">800</td>
+                            <td class="py-3.5 px-4 text-rose-600 font-bold">4.2K</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="py-3.5 px-4 font-bold text-slate-900">🎨 Image Custom Blending Templates (Seedream Engine)</td>
+                            <td class="py-3.5 px-4 text-emerald-600 font-bold">2.6K</td>
+                            <td class="py-3.5 px-4 text-slate-400">1.4K</td>
+                            <td class="py-3.5 px-4 text-rose-600 font-bold">3.1K</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 12. PRODUCT ROADMAP -->
+        <div class="card">
+            <h3 class="text-xs font-bold text-slate-700 mb-4 uppercase tracking-wider">Data-Driven Agile Product Development Roadmap</h3>
+            <div class="overflow-x-auto">
+                <table class="min-w-full text-xs text-left text-slate-500">
+                    <thead class="text-slate-700 uppercase bg-slate-100 font-bold">
+                        <tr>
+                            <th class="py-3 px-4">Development Initiative</th>
+                            <th class="py-3 px-4">Market Vulnerability Addressed</th>
+                            <th class="py-3 px-4">Strategic Execution Priority</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="py-3.5 px-4 font-semibold text-slate-900">High-Concurrency Lightweight Core Pipeline Optimization</td>
+                            <td class="py-3.5 px-4 text-slate-600">Captures market churn stemming from competitor update slowdowns.</td>
+                            <td class="py-3.5 px-4"><span class="bg-rose-50 text-rose-700 border border-rose-200 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">★★★ Critical</span></td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="py-3.5 px-4 font-semibold text-slate-900">Structural Identity Preservation / Facial Alignment Overhaul</td>
+                            <td class="py-3.5 px-4 text-slate-600">Exploits users shifting from competitor's recent output generation drift.</td>
+                            <td class="py-3.5 px-4"><span class="bg-amber-50 text-amber-700 border border-amber-200 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">★★ High</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 13. FOOTER CALLOUT BANNER -->
+        <footer class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-xl p-5 text-center text-xs font-semibold tracking-wide shadow-sm border border-slate-800">
+            This dashboard transforms competitor weaknesses into our product strengths and marketing opportunities.
+        </footer>
+
+    </main>
+
+    <!-- CHART GENERATION SCRIPTS -->
+    <script>
+        // 3. Trend Line Chart
+        new Chart(document.getElementById('trendChart'), {
+            type: 'line',
+            data: {
+                labels: ['Q3-25 Baseline', 'Q4-25 Growth', 'Q1-26 Stable', 'Mid-Q2 26 (Engine Upgrade)', 'End-Q2 26 Current'],
+                datasets: [
+                    { label: 'Positive Trend Lines', data: [8500, 8900, 7800, 4200, 3100], borderColor: '#10b981', tension: 0.15, fill: false, borderWidth: 2 },
+                    { label: 'Negative Spikes', data: [400, 550, 900, 2800, 3900], borderColor: '#ef4444', tension: 0.15, fill: false, borderWidth: 2 },
+                    { label: 'Cumulative Historical Volume', data: [9300, 9800, 9200, 7800, 7600], borderColor: '#94a3b8', borderDash: [6, 4], tension: 0.15, fill: false, borderWidth: 1.5 }
+                ]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { font: { size: 10, weight: 600 } } } } }
+        });
+
+        // 4. Rating Distribution Donut
+        new Chart(document.getElementById('ratingChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['5 Stars', '4 Stars', '3 Stars', '2 Stars', '1 Star'],
+                datasets: [{
+                    data: [31200, 5100, 3200, 1900, 7400],
+                    backgroundColor: ['#10b981', '#34d399', '#f59e0b', '#f87171', '#ef4444']
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10, weight: 600 } } } } }
+        });
+
+        // 5. Sentiment Distribution Donut
+        new Chart(document.getElementById('sentimentChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Positive Sentiment', 'Neutral Sentiments', 'Negative Deflections'],
+                datasets: [{
+                    data: [36210, 4684, 7906],
+                    backgroundColor: ['#10b981', '#f59e0b', '#ef4444']
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10, weight: 600 } } } } }
+        });
+
+        // 7. Opportunity Matrix Scatter
+        new Chart(document.getElementById('opportunityChart'), {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'Latency / Build Bloat',
+                    data: [{ x: 4.5, y: 4.8, r: 24 }],
+                    backgroundColor: '#ef4444'
+                }, {
+                    label: 'Feature Restriction Frameworks',
+                    data: [{ x: 3.8, y: 4.2, r: 18 }],
+                    backgroundColor: '#f87171'
+                }, {
+                    label: 'Likeness Alignment Drift',
+                    data: [{ x: 3.2, y: 3.9, r: 14 }],
+                    backgroundColor: '#f59e0b'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { min: 0, max: 5, title: { display: true, text: 'Market Deflection Frequency (Low → High)', font: { size: 10, weight: 600 } } },
+                    y: { min: 0, max: 5, title: { display: true, text: 'Strategic Acquisition Impact (Low → High)', font: { size: 10, weight: 600 } } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

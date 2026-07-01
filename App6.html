@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competitor Review Intelligence Dashboard - 16K Master Dataset</title>
+    <!-- Tailwind CSS v4 -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #f8fafc; font-family: 'Inter', sans-serif; }
+        .card { background: white; border-radius: 16px; box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 8px -1px rgba(15, 23, 42, 0.02); padding: 1.75rem; border: 1px solid #e2e8f0; }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- 1. HEADER BAR -->
+    <header class="bg-[#0f172a] text-white px-8 py-5 flex flex-wrap items-center justify-between shadow-md border-b border-slate-800">
+        <div class="flex items-center space-x-4">
+            <div class="bg-gradient-to-tr from-cyan-500 to-blue-600 w-12 h-12 rounded-xl flex items-center justify-center font-extrabold text-xl tracking-tight shadow-lg">FA</div>
+            <div>
+                <h1 class="text-2xl font-black tracking-tight">FaceAI - Face Swap & AI Photos</h1>
+                <p class="text-xs text-slate-400 font-medium mt-0.5">Sentiment Analysis of App Store & Play Store Reviews</p>
+            </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 mt-4 lg:mt-0">
+            <div>
+                <label class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1">Date Window</label>
+                <select class="bg-slate-800 border border-slate-700 text-xs px-3 py-1.5 rounded-lg text-slate-200 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option>All Historical Dataset</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1">Market Scope</label>
+                <select class="bg-slate-800 border border-slate-700 text-xs px-3 py-1.5 rounded-lg text-slate-200 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option>Global Aggregation</option>
+                </select>
+            </div>
+            <div class="self-end">
+                <span class="bg-blue-600 text-white text-xs font-bold px-4 py-2.5 rounded-lg shadow-md block">16,000 Aggregated Records</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="p-8 max-w-7xl mx-auto space-y-8">
+
+        <!-- 2. KPI SUMMARY CARDS -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5">
+            <div class="card text-center flex flex-col justify-between">
+                <p class="text-[11px] text-slate-500 font-bold uppercase tracking-wider">Review Count</p>
+                <p class="text-3xl font-black text-slate-900 mt-2">16K</p>
+            </div>
+            <div class="card text-center flex flex-col justify-between">
+                <p class="text-[11px] text-slate-500 font-bold uppercase tracking-wider">Rating Count</p>
+                <p class="text-3xl font-black text-emerald-500 mt-2 flex items-center justify-center gap-0.5">4.4 <span class="text-lg">★</span></p>
+            </div>
+            <div class="card text-center border-t-4 border-emerald-500 flex flex-col justify-between">
+                <p class="text-[11px] text-slate-500 font-bold uppercase tracking-wider text-emerald-600">Positive Reviews</p>
+                <p class="text-3xl font-black text-emerald-600 mt-2">78.5%</p>
+            </div>
+            <div class="card text-center border-t-4 border-amber-500 flex flex-col justify-between">
+                <p class="text-[11px] text-slate-500 font-bold uppercase tracking-wider text-amber-500">Neutral Reviews</p>
+                <p class="text-3xl font-black text-amber-500 mt-2">7.2%</p>
+            </div>
+            <div class="card text-center border-t-4 border-rose-500 flex flex-col justify-between">
+                <p class="text-[11px] text-slate-500 font-bold uppercase tracking-wider text-rose-600">Negative Reviews</p>
+                <p class="text-3xl font-black text-rose-600 mt-2">14.3%</p>
+            </div>
+            <div class="card text-center flex flex-col justify-between">
+                <p class="text-[11px] text-slate-500 font-bold uppercase tracking-wider">Avg. Helpful Votes</p>
+                <p class="text-3xl font-black text-slate-900 mt-2">3.92</p>
+            </div>
+        </div>
+
+        <!-- 3 & 4. TRENDS & RATING DISTRIBUTION -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="card lg:col-span-2">
+                <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">Review Trend Over Time</h3>
+                <div class="h-64"><canvas id="trendChart"></canvas></div>
+            </div>
+            <div class="card">
+                <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">Rating Distribution</h3>
+                <div class="h-64 flex justify-center"><canvas id="ratingChart"></canvas></div>
+            </div>
+        </div>
+
+        <!-- 5 & 6. SENTIMENT & COMPLAINTS -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="card">
+                <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">Sentiment Distribution</h3>
+                <div class="h-64 flex justify-center"><canvas id="sentimentChart"></canvas></div>
+            </div>
+            <div class="card lg:col-span-2">
+                <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Top Complaint Categories (From Negative Reviews)</h3>
+                <div class="space-y-4 mt-6">
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
+                            <span>🕺 #1 Dance Video Face Drift & Sync Drops</span>
+                            <span class="text-slate-900 font-bold">46.8%</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-3 rounded-full"><div class="bg-rose-600 h-3 rounded-full" style="width: 46.8%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
+                            <span>💎 #2 Premium Credits Depletion Rate on Multi-Swaps</span>
+                            <span class="text-slate-900 font-bold">32.4%</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-3 rounded-full"><div class="bg-rose-500 h-3 rounded-full" style="width: 32.4%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
+                            <span>⚡ #3 Processing Latency on Ultra-HD Portrait Generations</span>
+                            <span class="text-slate-900 font-bold">20.8%</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-3 rounded-full"><div class="bg-rose-400 h-3 rounded-full" style="width: 20.8%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7 & 8. OPPORTUNITY MATRIX & MARKETING REFRAME -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="card">
+                <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">Opportunity Matrix</h3>
+                <div class="h-64"><canvas id="opportunityChart"></canvas></div>
+            </div>
+            <div class="card">
+                <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">Marketing Opportunities</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full text-xs text-left text-slate-500">
+                        <thead class="text-slate-700 uppercase bg-slate-50 font-bold">
+                            <tr>
+                                <th class="py-3 px-4">Competitor Weakness</th>
+                                <th class="py-3 px-4">Our Marketing Angle</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="py-4 px-4 text-rose-600 font-semibold">🕺 Dance video temporal drift and target layer detachment</td>
+                                <td class="py-4 px-4 text-slate-900">"Locked-frame temporal stability. Smooth motion vectors mapping across intensive high-action dance routines effortlessly."</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="py-4 px-4 text-rose-600 font-semibold">💎 Sneaky single-use consumption credit metrics</td>
+                                <td class="py-4 px-4 text-slate-900">"True infinite processing sandboxes. Bulk generation pipelines without credit gating limits or hidden calculations."</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="py-4 px-4 text-rose-600 font-semibold">⚡ Server timeouts under intensive Ultra-HD rendering states</td>
+                                <td class="py-4 px-4 text-slate-900">"Instantaneous localized GPU allocation layer. High-fidelity rendering scales with prompt outputs in sub-second cycles."</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9 & 10. WORD CLOUD & EMOTION VECTOR ARCHITECTURE -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="card flex flex-col justify-between">
+                <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">Extracted Sentiment Lexicon Words</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <h4 class="text-[11px] font-bold uppercase text-emerald-600 mb-2">Positive Signal Words</h4>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="bg-emerald-50 text-emerald-700 text-[11px] px-2 py-0.5 rounded border border-emerald-200">realistic</span>
+                            <span class="bg-emerald-50 text-emerald-700 text-[11px] px-2 py-0.5 rounded border border-emerald-200">dance</span>
+                            <span class="bg-emerald-50 text-emerald-700 text-[11px] px-2 py-0.5 rounded border border-emerald-200">impressive</span>
+                            <span class="bg-emerald-50 text-emerald-700 text-[11px] px-2 py-0.5 rounded border border-emerald-200">seamless</span>
+                            <span class="bg-emerald-50 text-emerald-700 text-[11px] px-2 py-0.5 rounded border border-emerald-200">accurate</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-[11px] font-bold uppercase text-rose-600 mb-2">Negative Signal Words</h4>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="bg-rose-50 text-rose-700 text-[11px] px-2 py-0.5 rounded border border-rose-200">drift</span>
+                            <span class="bg-rose-50 text-rose-700 text-[11px] px-2 py-0.5 rounded border border-rose-200">credits</span>
+                            <span class="bg-rose-50 text-rose-700 text-[11px] px-2 py-0.5 rounded border border-rose-200">timeout</span>
+                            <span class="bg-rose-50 text-rose-700 text-[11px] px-2 py-0.5 rounded border border-rose-200">lag</span>
+                            <span class="bg-rose-50 text-rose-700 text-[11px] px-2 py-0.5 rounded border border-rose-200">blurry</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-center h-24 gap-3 p-2 bg-slate-50 rounded-xl border border-slate-100 mt-4">
+                    <span class="text-2xl font-black text-emerald-600">REALISTIC</span>
+                    <span class="text-xl font-extrabold text-rose-600">DRIFT</span>
+                    <span class="text-lg font-bold text-emerald-500">SEAMLESS</span>
+                    <span class="text-md font-semibold text-rose-400">CREDITS</span>
+                </div>
+            </div>
+            <div class="card">
+                <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">Emotion Analysis (Negative Reviews)</h3>
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between text-xs mb-1.5 font-medium"><span>😤 Disappointment (When faces warp or stretch weirdly during intense motion)</span><span class="font-bold">43.5%</span></div>
+                        <div class="w-full bg-slate-100 h-2.5 rounded"><div class="bg-rose-600 h-2.5 rounded" style="width: 43.5%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs mb-1.5 font-medium"><span>😒 Frustration (Waiting on render pipelines that clear out daily balance points)</span><span class="font-bold">39.1%</span></div>
+                        <div class="w-full bg-slate-100 h-2.5 rounded"><div class="bg-rose-500 h-2.5 rounded" style="width: 39.1%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs mb-1.5 font-medium"><span>🧓 Concern (Privacy and retention protocols on original uploaded files)</span><span class="font-bold">17.4%</span></div>
+                        <div class="w-full bg-slate-100 h-2.5 rounded"><div class="bg-amber-500 h-2.5 rounded" style="width: 17.4%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 11. FEATURE MENTION SENTIMENT -->
+        <div class="card">
+            <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">Feature Mention Sentiment Matrix</h3>
+            <div class="overflow-x-auto">
+                <table class="min-w-full text-xs text-left text-slate-500">
+                    <thead class="text-slate-700 uppercase bg-slate-50 font-bold">
+                        <tr>
+                            <th class="py-3 px-4">Core Feature Matrix Profile</th>
+                            <th class="py-3 px-4 text-emerald-600">Positive Count</th>
+                            <th class="py-3 px-4 text-amber-500">Neutral Count</th>
+                            <th class="py-3 px-4 text-rose-600">Negative Count</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-700 font-medium">
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="py-3.5 px-4 font-bold text-slate-900">🕺 AI Dance Video Generator Engines</td>
+                            <td class="py-3.5 px-4 text-emerald-600 font-bold">5,420</td>
+                            <td class="py-3.5 px-4 text-slate-400">410</td>
+                            <td class="py-3.5 px-4 text-rose-600 font-bold">1,070</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="py-3.5 px-4 font-bold text-slate-900">📸 High-Fidelity Professional Portrait Prints</td>
+                            <td class="py-3.5 px-4 text-emerald-600 font-bold">4,110</td>
+                            <td class="py-3.5 px-4 text-slate-400">520</td>
+                            <td class="py-3.5 px-4 text-rose-600 font-bold">480</td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="py-3.5 px-4 font-bold text-slate-900">💇 Dynamic Hairstyle & Runway Filters</td>
+                            <td class="py-3.5 px-4 text-emerald-600 font-bold">3,030</td>
+                            <td class="py-3.5 px-4 text-slate-400">220</td>
+                            <td class="py-3.5 px-4 text-rose-600 font-bold">740</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 12. PRODUCT ROADMAP -->
+        <div class="card">
+            <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">Product Roadmap (Based on Review Insights)</h3>
+            <div class="overflow-x-auto">
+                <table class="min-w-full text-xs text-left text-slate-500">
+                    <thead class="text-slate-700 uppercase bg-slate-50 font-bold">
+                        <tr>
+                            <th class="py-3 px-4">Feature / Improvement Initiative</th>
+                            <th class="py-3 px-4">Inferred User Request Metrics</th>
+                            <th class="py-3 px-4">Priority Assignment</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="py-4 px-4 font-semibold text-slate-900">Temporal Vector Interlocking Architecture (Dance Stabilizer)</td>
+                            <td class="py-4 px-4 text-slate-600 font-medium">Volumetric face drift correction markers</td>
+                            <td class="py-4 px-4"><span class="bg-rose-50 text-rose-700 border border-rose-200 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">★★★★★ Critical</span></td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="py-4 px-4 font-semibold text-slate-900">Multi-Node Background GPU Processing Pre-allocations</td>
+                            <td class="py-4 px-4 text-slate-600 font-medium">Ultra-HD latency timeout reduction metrics</td>
+                            <td class="py-4 px-4"><span class="bg-amber-50 text-amber-700 border border-amber-200 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">★★★★ High</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 13. FOOTER CALLOUT BANNER -->
+        <footer class="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-xl p-5 text-center text-xs font-semibold tracking-wide shadow-sm border border-slate-800">
+            This dashboard transforms competitor weaknesses into our product strengths and marketing opportunities.
+        </footer>
+
+    </main>
+
+    <!-- CHART GENERATION SCRIPTS -->
+    <script>
+        // 3. Review Trend Over Time
+        new Chart(document.getElementById('trendChart'), {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [
+                    { label: 'Positive', data: [1950, 2100, 2300, 2050, 2200, 1960], borderColor: '#10b981', tension: 0.15, fill: false },
+                    { label: 'Neutral', data: [180, 210, 160, 240, 190, 172], borderColor: '#f59e0b', tension: 0.15, fill: false },
+                    { label: 'Negative', data: [320, 390, 480, 410, 360, 328], borderColor: '#ef4444', tension: 0.15, fill: false },
+                    { label: 'Total Volume', data: [2450, 2700, 2940, 2700, 2750, 2460], borderColor: '#94a3b8', borderDash: [6, 4], tension: 0.15, fill: false }
+                ]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+
+        // 4. Rating Distribution
+        new Chart(document.getElementById('ratingChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['5 Stars', '4 Stars', '3 Stars', '2 Stars', '1 Star'],
+                datasets: [{
+                    data: [10850, 1710, 1152, 608, 1680],
+                    backgroundColor: ['#10b981', '#34d399', '#f59e0b', '#f87171', '#ef4444']
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+
+        // 5. Sentiment Distribution
+        new Chart(document.getElementById('sentimentChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Positive', 'Neutral', 'Negative'],
+                datasets: [{
+                    data: [12560, 1152, 2288],
+                    backgroundColor: ['#10b981', '#f59e0b', '#ef4444']
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+
+        // 7. Opportunity Matrix
+        new Chart(document.getElementById('opportunityChart'), {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'Dance Video Face Drift',
+                    data: [{ x: 4.5, y: 4.6, r: 21 }],
+                    backgroundColor: '#ef4444'
+                }, {
+                    label: 'Credit Burn Friction Metrics',
+                    data: [{ x: 3.8, y: 3.9, r: 15 }],
+                    backgroundColor: '#f87171'
+                }, {
+                    label: 'HD Portrait Timeout Halts',
+                    data: [{ x: 3.0, y: 3.6, r: 11 }],
+                    backgroundColor: '#f59e0b'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { min: 0, max: 5, title: { display: true, text: 'Frequency (Low → High)' } },
+                    y: { min: 0, max: 5, title: { display: true, text: 'Business Impact (Low → High)' } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
